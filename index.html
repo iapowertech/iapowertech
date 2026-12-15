@@ -1,0 +1,979 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0D0B10">
+  <meta name="description" content="IA PowerTech: diseño digital con inteligencia artificial. Creamos páginas web, chatbots, videojuegos, identidad visual y contenido digital.">
+
+  <title>IA PowerTech | Tu estudio de diseño digital</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #0D0B10;
+      --panel: #151219;
+      --gold: #D4AF37;
+      --wine: #722F37;
+      --silver: #C0C0C0;
+      --violet: #7B3FE4;
+      --text: #F2EFF3;
+      --muted: #A49DA8;
+      --border: rgba(212,175,55,.18);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 85px;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+
+    h1, h2, h3, .brand {
+      font-family: 'Oswald', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* NAVEGACIÓN */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(13,11,16,.94);
+      backdrop-filter: blur(15px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 23px;
+      font-weight: 600;
+    }
+
+    .brand img {
+      width: 43px;
+      height: 43px;
+      object-fit: contain;
+    }
+
+    .brand span {
+      color: var(--gold);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 27px;
+      font-size: 13px;
+      color: var(--silver);
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    .nav-cta {
+      border: 1px solid var(--gold);
+      padding: 10px 18px;
+      border-radius: 4px;
+      color: var(--gold);
+      transition: .3s;
+    }
+
+    .nav-cta:hover {
+      background: var(--gold);
+      color: var(--bg);
+    }
+
+    /* BOTONES */
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 27px;
+      background: linear-gradient(110deg, #D4AF37, #E9CF79);
+      color: #17120A;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .7px;
+      transition: .3s;
+      border: 1px solid var(--gold);
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px rgba(212,175,55,.2);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--gold);
+    }
+
+    .btn-outline:hover {
+      background: var(--gold);
+      color: var(--bg);
+    }
+
+    /* PORTADA */
+
+    .hero {
+      min-height: 650px;
+      display: flex;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 50% 40%, rgba(114,47,55,.22), transparent 55%),
+        radial-gradient(ellipse at 80% 10%, rgba(123,63,228,.10), transparent 40%);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 450px;
+      height: 450px;
+      border: 1px solid rgba(212,175,55,.08);
+      border-radius: 50%;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%,-50%);
+      box-shadow: 0 0 0 50px rgba(212,175,55,.015),
+                  0 0 0 100px rgba(212,175,55,.012);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 85px 0;
+    }
+
+    .hero-logo {
+      width: 125px;
+      height: 125px;
+      object-fit: contain;
+      margin-bottom: 20px;
+      filter: drop-shadow(0 0 25px rgba(212,175,55,.2));
+    }
+
+    .hero h1 {
+      font-size: clamp(42px, 7vw, 76px);
+      line-height: 1.1;
+      color: var(--gold);
+      margin-bottom: 5px;
+    }
+
+    .hero-subtitle {
+      color: var(--silver);
+      font-family: 'Oswald', sans-serif;
+      font-size: 21px;
+      letter-spacing: 3px;
+      margin-bottom: 27px;
+    }
+
+    .hero-description {
+      font-size: clamp(16px, 2vw, 19px);
+      color: var(--text);
+      margin: 0 auto 35px;
+      max-width: 650px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      padding: 7px 17px;
+      border-radius: 30px;
+      font-size: 11px;
+      letter-spacing: 2px;
+      margin-bottom: 25px;
+      text-transform: uppercase;
+    }
+
+    /* SECCIONES */
+
+    section {
+      padding: 100px 0;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 55px;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(32px, 5vw, 46px);
+      margin-bottom: 13px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 560px;
+      margin: auto;
+    }
+
+    /* SERVICIOS */
+
+    .services {
+      background: #100E13;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .service-card {
+      background: linear-gradient(145deg, #19151D, #110F14);
+      border: 1px solid rgba(192,192,192,.12);
+      padding: 32px 26px;
+      border-radius: 7px;
+      transition: .35s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::after {
+      content: "";
+      position: absolute;
+      width: 3px;
+      height: 0;
+      background: var(--gold);
+      left: 0;
+      top: 0;
+      transition: .35s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--border);
+      box-shadow: 0 15px 40px rgba(0,0,0,.25);
+    }
+
+    .service-card:hover::after {
+      height: 100%;
+    }
+
+    .service-icon {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: rgba(212,175,55,.10);
+      border: 1px solid rgba(212,175,55,.2);
+      color: var(--gold);
+      font-size: 23px;
+      margin-bottom: 22px;
+    }
+
+    .service-card h3 {
+      font-size: 19px;
+      margin-bottom: 10px;
+      color: var(--silver);
+    }
+
+    .service-card p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    /* PROYECTO */
+
+    .project-card {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: linear-gradient(125deg, #1B1219, #151219 60%, #20152B);
+      border: 1px solid rgba(212,175,55,.23);
+      border-radius: 10px;
+      overflow: hidden;
+      min-height: 350px;
+    }
+
+    .project-visual {
+      min-height: 350px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at center, rgba(114,47,55,.35), transparent 65%),
+        #171119;
+      border-right: 1px solid var(--border);
+      padding: 30px;
+    }
+
+    .project-visual img {
+      max-width: 220px;
+      width: 70%;
+      max-height: 240px;
+      object-fit: contain;
+      filter: drop-shadow(0 10px 30px rgba(212,175,55,.15));
+    }
+
+    .project-info {
+      padding: 55px 45px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .project-info .eyebrow {
+      color: var(--violet);
+    }
+
+    .project-info h3 {
+      font-size: clamp(29px, 4vw, 42px);
+      color: var(--gold);
+      margin-bottom: 18px;
+    }
+
+    .project-info p {
+      color: var(--silver);
+      font-size: 14px;
+      line-height: 1.9;
+      margin-bottom: 25px;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+
+    .project-tags span {
+      font-size: 10px;
+      padding: 6px 11px;
+      border-radius: 3px;
+      background: rgba(123,63,228,.12);
+      border: 1px solid rgba(123,63,228,.25);
+      color: #C4A5FF;
+    }
+
+    /* PROCESO */
+
+    .process {
+      background: #100E13;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .step {
+      text-align: center;
+      padding: 25px 15px;
+      position: relative;
+    }
+
+    .step-number {
+      width: 65px;
+      height: 65px;
+      margin: 0 auto 23px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      color: var(--gold);
+      font-family: 'Oswald', sans-serif;
+      font-size: 26px;
+      background: rgba(212,175,55,.06);
+      box-shadow: 0 0 25px rgba(212,175,55,.07);
+    }
+
+    .step h3 {
+      font-size: 18px;
+      color: var(--silver);
+      margin-bottom: 10px;
+    }
+
+    .step p {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* CONTACTO */
+
+    .contact {
+      text-align: center;
+      background:
+        radial-gradient(ellipse at 50% 100%, rgba(114,47,55,.18), transparent 60%);
+    }
+
+    .contact-box {
+      max-width: 720px;
+      margin: auto;
+      padding: 50px 30px;
+      background: linear-gradient(145deg, #19151D, #110F14);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+    }
+
+    .contact-box h2 {
+      font-size: clamp(30px, 5vw, 44px);
+      color: var(--gold);
+      margin-bottom: 15px;
+    }
+
+    .contact-box > p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 35px;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 20px;
+      border: 1px solid rgba(192,192,192,.18);
+      border-radius: 5px;
+      color: var(--silver);
+      font-size: 13px;
+      transition: .3s;
+    }
+
+    .contact-link:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      transform: translateY(-3px);
+    }
+
+    .contact-link span {
+      color: var(--gold);
+      font-size: 19px;
+    }
+
+    /* PIE */
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      background: #09080B;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-brand {
+      font-family: 'Oswald', sans-serif;
+      color: var(--gold);
+      font-size: 18px;
+      letter-spacing: 1px;
+    }
+
+    footer p {
+      font-size: 11px;
+      color: #827B87;
+    }
+
+    .footer-social {
+      color: var(--silver);
+      font-size: 12px;
+    }
+
+    .footer-social:hover {
+      color: var(--gold);
+    }
+
+    /* ANIMACIONES */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(25px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 850px) {
+      .nav-links {
+        gap: 13px;
+      }
+
+      .nav-links a {
+        font-size: 11px;
+      }
+
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .steps {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .project-card {
+        grid-template-columns: 1fr;
+      }
+
+      .project-visual {
+        min-height: 250px;
+        border-right: 0;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .project-info {
+        padding: 35px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        width: 90%;
+      }
+
+      nav {
+        min-height: 68px;
+      }
+
+      .brand {
+        font-size: 18px;
+      }
+
+      .brand img {
+        width: 36px;
+        height: 36px;
+      }
+
+      .nav-links {
+        gap: 0;
+      }
+
+      .nav-links a:not(.nav-cta) {
+        display: none;
+      }
+
+      .nav-cta {
+        padding: 9px 12px;
+        font-size: 11px !important;
+      }
+
+      .hero {
+        min-height: 580px;
+      }
+
+      .hero-logo {
+        width: 105px;
+        height: 105px;
+      }
+
+      .hero-subtitle {
+        font-size: 17px;
+      }
+
+      section {
+        padding: 75px 0;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .service-card {
+        padding: 25px;
+      }
+
+      .steps {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .step {
+        padding: 18px 8px;
+      }
+
+      .step h3 {
+        font-size: 15px;
+      }
+
+      .step-number {
+        width: 55px;
+        height: 55px;
+        font-size: 22px;
+      }
+
+      .project-info {
+        padding: 30px 23px;
+      }
+
+      .contact-box {
+        padding: 38px 18px;
+      }
+
+      .contact-links {
+        flex-direction: column;
+      }
+
+      .contact-link {
+        justify-content: center;
+      }
+
+      .footer-content {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVEGACIÓN -->
+  <header>
+    <div class="container">
+      <nav>
+        <a href="#inicio" class="brand">
+          <img src="logo.png" alt="Logo IA PowerTech">
+          IA <span>POWERTECH</span>
+        </a>
+
+        <div class="nav-links">
+          <a href="#servicios">Servicios</a>
+          <a href="#proyectos">Proyectos</a>
+          <a href="#proceso">Proceso</a>
+          <a href="#contacto" class="nav-cta">Contacto</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- PORTADA -->
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-content">
+        <span class="hero-tag">Diseño · Tecnología · Inteligencia artificial</span>
+
+        <br>
+
+        <img src="logo.png" alt="IA PowerTech" class="hero-logo">
+
+        <h1>IA POWERTECH</h1>
+        <div class="hero-subtitle">Tu estudio de diseño digital</div>
+
+        <p class="hero-description">
+          Convertimos ideas en productos digitales reales.
+        </p>
+
+        <a href="#contacto" class="btn">
+          Cotiza tu proyecto <span>→</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section class="services" id="servicios">
+      <div class="container">
+
+        <div class="section-heading reveal">
+          <span class="eyebrow">Lo que hacemos</span>
+          <h2>Nuestros servicios</h2>
+          <p>
+            Soluciones digitales creativas y funcionales para impulsar tu negocio.
+          </p>
+        </div>
+
+        <div class="services-grid">
+
+          <article class="service-card reveal">
+            <div class="service-icon">✦</div>
+            <h3>Chatbots de ventas</h3>
+            <p>
+              Automatiza la atención de clientes y las ventas en Instagram y WhatsApp.
+            </p>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-icon">⌘</div>
+            <h3>Páginas web</h3>
+            <p>
+              Sitios web modernos y adaptados a las necesidades de tu negocio.
+            </p>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-icon">🎮</div>
+            <h3>Mini juegos de marca</h3>
+            <p>
+              Juegos digitales personalizados con la identidad de tu empresa.
+            </p>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-icon">◉</div>
+            <h3>Videos con IA</h3>
+            <p>
+              Presentadoras virtuales y contenido audiovisual para comunicar tu marca.
+            </p>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-icon">✧</div>
+            <h3>Logo e identidad</h3>
+            <p>
+              Identidad visual y diseños profesionales para tus redes sociales.
+            </p>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-icon">↗</div>
+            <h3>Publicidad digital</h3>
+            <p>
+              Asesoría para planificar, crear y mejorar tus campañas publicitarias.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- NUESTRO TRABAJO -->
+    <section id="proyectos">
+      <div class="container">
+
+        <div class="section-heading reveal">
+          <span class="eyebrow">Experiencia en acción</span>
+          <h2>Nuestro trabajo</h2>
+          <p>
+            Ideas que se convierten en experiencias digitales completas.
+          </p>
+        </div>
+
+        <article class="project-card reveal">
+
+          <div class="project-visual">
+            <img src="logo.png" alt="IA PowerTech, creador de Brisas de Gloria">
+          </div>
+
+          <div class="project-info">
+            <span class="eyebrow">Proyecto destacado</span>
+
+            <h3>Brisas de Gloria</h3>
+
+            <p>
+              Videojuego de simulación 3D desarrollado de principio a fin por
+              IA PowerTech. Un proyecto integral que incluye el videojuego,
+              su página web, Marketplace y Gloria, su presentadora virtual
+              creada con inteligencia artificial.
+            </p>
+
+            <div class="project-tags">
+              <span>Videojuego 3D</span>
+              <span>Desarrollo web</span>
+              <span>Marketplace</span>
+              <span>Presentadora IA</span>
+            </div>
+
+            <a href="https://www.brisasdegloria.com"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn">
+              Ver proyecto →
+            </a>
+          </div>
+
+        </article>
+      </div>
+    </section>
+
+    <!-- CÓMO TRABAJAMOS -->
+    <section class="process" id="proceso">
+      <div class="container">
+
+        <div class="section-heading reveal">
+          <span class="eyebrow">Un proceso sencillo</span>
+          <h2>Cómo trabajamos</h2>
+          <p>
+            Cuatro pasos para llevar tu idea desde el concepto hasta la entrega.
+          </p>
+        </div>
+
+        <div class="steps">
+
+          <article class="step reveal">
+            <div class="step-number">01</div>
+            <h3>Nos cuentas tu idea</h3>
+            <p>Conocemos tu proyecto y lo que necesitas conseguir.</p>
+          </article>
+
+          <article class="step reveal">
+            <div class="step-number">02</div>
+            <h3>Te enviamos una propuesta</h3>
+            <p>Definimos el alcance, los detalles y el presupuesto.</p>
+          </article>
+
+          <article class="step reveal">
+            <div class="step-number">03</div>
+            <h3>Arrancamos con el 50 %</h3>
+            <p>Con el anticipo aprobado, comenzamos el desarrollo.</p>
+          </article>
+
+          <article class="step reveal">
+            <div class="step-number">04</div>
+            <h3>Entregamos el proyecto</h3>
+            <p>Recibes tu trabajo y pagas el resto del presupuesto.</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section class="contact" id="contacto">
+      <div class="container">
+
+        <div class="contact-box reveal">
+          <span class="eyebrow">Hablemos de tu proyecto</span>
+
+          <h2>Tu idea merece hacerse realidad.</h2>
+
+          <p>
+            Cuéntanos qué necesitas. Estamos listos para convertir tu idea
+            en una solución digital.
+          </p>
+
+          <div class="contact-links">
+
+            <a href="mailto:iapowertech@gmail.com" class="contact-link">
+              <span>✉</span>
+              iapowertech@gmail.com
+            </a>
+
+            <a href="https://www.linkedin.com/company/ia-power-tech"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="contact-link">
+              <span>in</span>
+              LinkedIn
+            </a>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- PIE DE PÁGINA -->
+  <footer>
+    <div class="container footer-content">
+
+      <div class="footer-brand">IA POWERTECH</div>
+
+      <p>© 2026 IA PowerTech. Todos los derechos reservados.</p>
+
+      <a href="https://www.linkedin.com/company/ia-power-tech"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="footer-social">
+        LinkedIn ↗
+      </a>
+
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    // Animaciones de entrada al desplazarse
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.12
+    });
+
+    document.querySelectorAll('.reveal').forEach(element => {
+      observer.observe(element);
+    });
+  </script>
+
+</body>
+</html>
