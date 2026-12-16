@@ -698,6 +698,274 @@
         transition-duration: .01ms !important;
       }
     }
+
+
+    /* AJUSTES VISUALES: más compacto, legible y profesional */
+    :root {
+      --gold: #E0BD58;
+      --muted: #B7AFBB;
+      --border: rgba(224,189,88,.22);
+    }
+
+    nav {
+      min-height: 88px;
+    }
+
+    .brand {
+      gap: 13px;
+      font-size: 26px;
+      letter-spacing: 1.2px;
+    }
+
+    .brand img {
+      width: 62px;
+      height: 62px;
+    }
+
+    .nav-links {
+      gap: 30px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .nav-cta {
+      padding: 11px 20px;
+      border-radius: 6px;
+    }
+
+    .hero {
+      min-height: 590px;
+    }
+
+    .hero-content {
+      padding: 62px 0 70px;
+    }
+
+    .hero-logo {
+      width: 158px;
+      height: 158px;
+      margin-bottom: 17px;
+      filter: drop-shadow(0 0 30px rgba(224,189,88,.24));
+    }
+
+    .hero h1 {
+      font-size: clamp(44px, 7vw, 82px);
+      letter-spacing: 2px;
+      line-height: 1.04;
+      margin-bottom: 10px;
+    }
+
+    .hero-subtitle {
+      font-size: 22px;
+      letter-spacing: 2.4px;
+      margin-bottom: 20px;
+    }
+
+    .hero-description {
+      max-width: 610px;
+      line-height: 1.75;
+      margin-bottom: 28px;
+    }
+
+    section {
+      padding: 66px 0;
+    }
+
+    .section-heading {
+      margin-bottom: 34px;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 2.6px;
+      margin-bottom: 9px;
+    }
+
+    .section-heading h2 {
+      font-family: 'Inter', sans-serif;
+      font-size: clamp(29px, 4vw, 40px);
+      font-weight: 800;
+      letter-spacing: -.8px;
+      line-height: 1.15;
+      text-transform: none;
+      margin-bottom: 10px;
+    }
+
+    .section-heading p {
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .services-grid {
+      gap: 17px;
+    }
+
+    .service-card {
+      padding: 27px 25px;
+      border-radius: 10px;
+    }
+
+    .service-icon {
+      width: 46px;
+      height: 46px;
+      margin-bottom: 17px;
+    }
+
+    .service-card h3,
+    .step h3 {
+      font-family: 'Inter', sans-serif;
+      font-weight: 750;
+      letter-spacing: -.25px;
+      text-transform: none;
+      color: #F0EAF2;
+    }
+
+    .service-card h3 {
+      font-size: 17px;
+      margin-bottom: 8px;
+    }
+
+    .service-card p {
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .project-card {
+      border-radius: 12px;
+    }
+
+    .project-info {
+      padding: 42px 40px;
+    }
+
+    .project-info h3 {
+      font-family: 'Inter', sans-serif;
+      font-weight: 800;
+      letter-spacing: -.8px;
+      text-transform: none;
+      line-height: 1.12;
+    }
+
+    .project-info p {
+      line-height: 1.75;
+    }
+
+    .steps {
+      gap: 15px;
+    }
+
+    .step {
+      padding: 18px 13px;
+    }
+
+    .step-number {
+      margin-bottom: 17px;
+    }
+
+    .step h3 {
+      font-size: 15px;
+      line-height: 1.4;
+      margin-bottom: 8px;
+    }
+
+    .step p {
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    .contact-box {
+      padding: 42px 30px;
+      border-radius: 12px;
+    }
+
+    .contact-box h2 {
+      font-family: 'Inter', sans-serif;
+      font-weight: 800;
+      letter-spacing: -.8px;
+      line-height: 1.15;
+      text-transform: none;
+    }
+
+    .contact-box > p {
+      line-height: 1.75;
+      margin-bottom: 27px;
+    }
+
+    .btn,
+    .contact-link {
+      border-radius: 7px;
+    }
+
+    footer {
+      padding: 23px 0;
+    }
+
+    @media (max-width: 850px) {
+      nav {
+        min-height: 78px;
+      }
+      .brand {
+        font-size: 22px;
+      }
+      .brand img {
+        width: 54px;
+        height: 54px;
+      }
+      .nav-links {
+        gap: 15px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      nav {
+        min-height: 70px;
+      }
+      .brand {
+        font-size: 18px;
+        gap: 9px;
+      }
+      .brand img {
+        width: 48px;
+        height: 48px;
+      }
+      .hero {
+        min-height: 510px;
+      }
+      .hero-content {
+        padding: 48px 0 54px;
+      }
+      .hero-logo {
+        width: 132px;
+        height: 132px;
+        margin-bottom: 13px;
+      }
+      .hero-subtitle {
+        font-size: 16px;
+        letter-spacing: 1.8px;
+      }
+      section {
+        padding: 48px 0;
+      }
+      .section-heading {
+        margin-bottom: 27px;
+      }
+      .section-heading h2 {
+        font-size: clamp(27px, 8vw, 34px);
+      }
+      .services-grid {
+        gap: 13px;
+      }
+      .service-card {
+        padding: 23px;
+      }
+      .project-info {
+        padding: 28px 22px;
+      }
+      .contact-box {
+        padding: 32px 18px;
+      }
+    }
+
   </style>
 </head>
 
